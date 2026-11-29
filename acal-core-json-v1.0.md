@@ -1474,6 +1474,8 @@ The following individuals were members of this committee during the creation of 
 - Steven Legg, ViewDS Identity Solutions
 - Cyril Dangerville, THALES
 
+This work has been reviewed by: Claude-Opus-5.5, GPT-5.6-sol, and Grok-4.7 models using Red-Team validation techniques.
+
 -------
 
 # Appendix 2 Changes From Previous Version
