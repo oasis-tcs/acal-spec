@@ -122,6 +122,7 @@ Copyright © OASIS Open 2026. All Rights Reserved.  For license and copyright in
     - [5.2.2 Property Names](#522-property-names)
     - [5.2.3 Property Ordering](#523-property-ordering)
     - [5.2.4 Omitted Properties](#524-omitted-properties)
+    - [5.2.5 Specification Version](#525-specification-version)
   - [5.3 Simple Type Mapping](#53-simple-type-mapping)
     - [5.3.1 Mapping Model](#531-mapping-model)
     - [5.3.2 Selected Simple Types Mapped to Native YAML Scalars](#532-selected-simple-types-mapped-to-native-yaml-scalars)
@@ -227,6 +228,7 @@ Copyright © OASIS Open 2026. All Rights Reserved.  For license and copyright in
   - [C.1 Core Short-Identifier Set](#c1-core-short-identifier-set)
   - [C.2 Core YACAL Artifacts](#c2-core-yacal-artifacts)
   - [C.3 Informative Composition Schemas](#c3-informative-composition-schemas)
+  - [C.4 YACAL Schema Identifier](#c4-yacal-schema-identifier)
 - [Annex D Complete Example: Website Content Access Policy](#annex-d-complete-example-website-content-access-policy)
 - [Annex E Complete Example: Healthcare Chart Access Policy](#annex-e-complete-example-healthcare-chart-access-policy)
 - [Annex F How to generate HTML and PDF versions](#annex-f-how-to-generate-html-and-pdf-versions)
@@ -514,9 +516,11 @@ documents:
 
 ### 5.2.1 Root Element
 
-A YACAL document is a single YAML mapping
-with exactly one key at the root level.  The key identifies the
-document type:
+A YACAL document is a single YAML mapping with one key at the root
+level that identifies the document type, and optionally a `$schema` key
+that names the version of this specification that the document conforms
+to ([Section 5.2.5](#525-specification-version)). The key that
+identifies the document type is one of:
 
 | Root Key | ACAL Type | Description |
 |---|---|---|
@@ -559,6 +563,51 @@ in the ACAL abstract model definition.
 
 An optional property that is absent from a YACAL document takes the default value defined by the ACAL abstract model, if one is defined. A property MUST NOT be present with a null value (`null`, `Null`, `NULL`, `~` or undefined value in YAML) as a substitute for omission
 (see [Section 5.4.3](#543-null-and-omission)). This applies to ACAL properties, not to `Body` content ([Section 5.4.11](#5411-contenttype-mapping)).
+
+### 5.2.5 Specification Version
+
+A YACAL document MAY have a `$schema` key beside the key that identifies
+its document type. Its value SHALL be a YACAL core schema identifier,
+`urn:oasis:names:tc:yacal:x.y:core:schema`, where `x.y` is the version of
+this specification that the document conforms to, `x` and `y` being
+decimal numbers without leading zeros. For this version the value is
+`urn:oasis:names:tc:yacal:1.0:core:schema`
+([Annex C.4](#c4-yacal-schema-identifier)).
+
+Example:
+
+```yaml
+$schema: "urn:oasis:names:tc:yacal:1.0:core:schema"
+Policy:
+  PolicyId: "urn:example:yacal:policy:my-first-policy"
+  Version: "1.0"
+  CombiningAlgId: deny-unless-permit
+  ShortIdSetReference:
+    - "urn:oasis:names:tc:acal:1.0:core:identifiers"
+  CombinerInput:
+    - Rule:
+        Id: AllowRead
+        Effect: Permit
+```
+
+The core structural schema of this version
+(`acal-core-yaml-v1.0-structure.schema.yaml`) accepts a `$schema` value
+with major version 1 and any minor version, and rejects any other value.
+A processor MAY reject a document whose `$schema` key names a minor
+version higher than the highest minor version of YACAL 1 that the
+processor implements; a processor that accepts such a document processes
+it as a document of that highest minor version.
+
+A document without a `$schema` key does not state its version. Where the
+exchange in which a processor receives such a document determines its
+version, for example by the `version` parameter of a media type, that
+version applies; otherwise the processor SHALL document the version that
+it assumes.
+
+A later minor version of this specification may add constructs and
+values, but SHALL NOT give a new or different meaning to a document that
+is valid against the core structural schema of an earlier minor version
+with the same major version.
 
 ------------------------------------------------------------------------
 
@@ -747,7 +796,7 @@ The default rules are:
    extra nesting level for the ACAL type name.
 4. The root document forms defined in [Section 5.2.1](#521-root-element)
    are special cases of this model in which the document type is made
-   explicit by the single root key.
+   explicit by the root key that identifies it.
 
 ### 5.4.2 Property Mapping Rules
 
@@ -3164,6 +3213,17 @@ for implementations combining the core and profile artifacts:
 These example schemas do not form part of the normative YACAL syntax.
 They are provided as implementer guidance for composing extension hooks
 and profile support in deployment-specific root schemas.
+
+## C.4 YACAL Schema Identifier
+
+The core structural schema `acal-core-yaml-v1.0-structure.schema.yaml`
+is defined using this identifier (`$id`):
+
+`urn:oasis:names:tc:yacal:1.0:core:schema`
+
+The same identifier is the value of the `$schema` key of a YACAL document
+that conforms to this version
+([Section 5.2.5](#525-specification-version)).
 
 ------------------------------------------------------------------------
 

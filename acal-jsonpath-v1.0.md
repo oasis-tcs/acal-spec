@@ -615,6 +615,7 @@ This is the first version of this profile; its previous stage was Committee Spec
 - The `Body` of a `Content` object to which this profile applies may be a JSON array as well as a JSON object (@sec:structures, @sec:attribute-selector-evaluation), as in [[JACAL-Core-1.0](#jacal-core-10)]; before, an array had to be wrapped in an object. A selected node whose value is an array still does not convert to an `entity` value.
 - The profile applies to the document that a `Content` object carries ([[ACAL-Core-1.0](#acal-core-10)] Section 7.36), not to the raw `Body` value (@sec:structures, @sec:attribute-selector-evaluation): JSON text in a string, in XML character content or in Base64 data is parsed, so the profile applies to JSON content in every representation.
 - Editorial: the Technical Committee is renamed, and document and repository URLs are updated accordingly; and the references are corrected.
+- The YACAL structural schema of this profile refers to the YACAL core structural schema by its identifier, `urn:oasis:names:tc:yacal:1.0:core:schema` ([[YACAL-Core-1.0](#yacal-core-10)] Annex C.4), instead of by its file name, as the JSON Schema of this profile refers to the JACAL core schema.
 
 ## Revision History {.unnumbered}
 

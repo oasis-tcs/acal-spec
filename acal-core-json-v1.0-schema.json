@@ -15,6 +15,9 @@
 				"Policy"
 			],
 			"properties": {
+				"$schema": {
+					"$ref": "#/$defs/JACALSchemaIdentifierType"
+				},
 				"Policy": {
 					"$ref": "#/$defs/PolicyType"
 				}
@@ -27,6 +30,9 @@
 				"Bundle"
 			],
 			"properties": {
+				"$schema": {
+					"$ref": "#/$defs/JACALSchemaIdentifierType"
+				},
 				"Bundle": {
 					"$ref": "#/$defs/BundleType"
 				}
@@ -39,6 +45,9 @@
 				"Request"
 			],
 			"properties": {
+				"$schema": {
+					"$ref": "#/$defs/JACALSchemaIdentifierType"
+				},
 				"Request": {
 					"$ref": "#/$defs/RequestType"
 				}
@@ -51,6 +60,9 @@
 				"Response"
 			],
 			"properties": {
+				"$schema": {
+					"$ref": "#/$defs/JACALSchemaIdentifierType"
+				},
 				"Response": {
 					"$ref": "#/$defs/ResponseType"
 				}
@@ -63,6 +75,9 @@
 				"ShortIdSet"
 			],
 			"properties": {
+				"$schema": {
+					"$ref": "#/$defs/JACALSchemaIdentifierType"
+				},
 				"ShortIdSet": {
 					"$ref": "#/$defs/ShortIdSetType"
 				}
@@ -75,6 +90,9 @@
 				"SharedVariableDefinition"
 			],
 			"properties": {
+				"$schema": {
+					"$ref": "#/$defs/JACALSchemaIdentifierType"
+				},
 				"SharedVariableDefinition": {
 					"$ref": "#/$defs/SharedVariableDefinitionType"
 				}
@@ -94,6 +112,11 @@
 		"Name": {
 			"type": "string",
 			"pattern": "^[:A-Z_a-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\ud800\udc00-\udb7f\udfff][-.0-9:A-Z_a-z\\u00B7\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u203F\\u2040\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\ud800\udc00-\udb7f\udfff]*$"
+		},
+		"JACALSchemaIdentifierType": {
+			"description": "Value of the optional $schema property of a JACAL document: a JACAL core schema identifier, naming the JACAL version that the document conforms to. The JACAL 1.0 schema accepts major version 1 with any minor version",
+			"type": "string",
+			"pattern": "^urn:oasis:names:tc:jacal:1\\.(0|[1-9][0-9]*):core:schema$"
 		},
 		"VersionType": {
 			"description": "Policy version (backslashes must be escaped in JSON)",
