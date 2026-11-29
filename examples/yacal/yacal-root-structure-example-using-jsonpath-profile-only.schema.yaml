@@ -15,4 +15,4 @@ $defs:
     anyOf:
       - $ref: "acal-jsonpath-yaml-v1.0-structure.schema.yaml#/$defs/JSONPathEntityAttributeSelectorTypeExtension"
 
-$ref: "acal-core-yaml-v1.0-structure.schema.yaml"
+$ref: "urn:oasis:names:tc:yacal:1.0:core:schema"

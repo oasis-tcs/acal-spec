@@ -127,6 +127,7 @@ Copyright © OASIS Open 2026. All Rights Reserved.  For license and copyright in
     - [5.4.1 Example using extensions from a single ACAL Profile](#541-example-using-extensions-from-a-single-acal-profile)
     - [5.4.2 Example using extensions from multiple ACAL Profiles](#542-example-using-extensions-from-multiple-acal-profiles)
     - [5.4.3 Example combining a custom extension with a standard profile-defined extension](#543-example-combining-a-custom-extension-with-a-standard-profile-defined-extension)
+  - [5.5 Specification Version](#55-specification-version)
 - [6 Safety, Security and Privacy Considerations (non-normative)](#6-safety-security-and-privacy-considerations-non-normative)
   - [6.1 Threat model](#61-threat-model)
   - [6.2 Safeguards](#62-safeguards)
@@ -328,7 +329,7 @@ The list of changes from the previous version and any revision history can be fo
 The next sections describe the rules that SHALL be applied for mapping the [[ACAL-Core-1.0](#acal-core-10)] agnostic model (UML-based) to [JSON schema Draft 2020-12](#jsonschemacore) definitions for this JSON representation (JACAL).
 These rules have been applied to produce JACAL's core JSON schema in [Annex D](#annex-d-json-schema-normative) (also in the [Core JSON schema file](acal-core-json-v%version%-schema.json) accompanying this document) from [[ACAL-Core-1.0](#acal-core-10)] core model.
 
-We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdSetType` and `SharedVariableDefinitionType` as the root JSON objects to be used by JACAL users. A JACAL document is a JSON object with a single property, named `Policy`, `Bundle`, `Request`, `Response`, `ShortIdSet` or `SharedVariableDefinition`, whose value is the root object; therefore the final JACAL core schema has the following structure:
+We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdSetType` and `SharedVariableDefinitionType` as the root JSON objects to be used by JACAL users. A JACAL document is a JSON object with one property named `Policy`, `Bundle`, `Request`, `Response`, `ShortIdSet` or `SharedVariableDefinition`, whose value is the root object, and optionally a `$schema` property that names the version of this specification that the document conforms to ([Section 5.5](#55-specification-version)); therefore the final JACAL core schema has the following structure:
 
 ```json
 {
@@ -340,6 +341,7 @@ We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdS
 			"type": "object",
 			"required": ["Policy"],
 			"properties": {
+				"$schema": {"$ref": "#/$defs/JACALSchemaIdentifierType"},
 				"Policy": {"$ref": "#/$defs/PolicyType"}
 			},
 			"additionalProperties": false
@@ -348,6 +350,7 @@ We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdS
 			"type": "object",
 			"required": ["Bundle"],
 			"properties": {
+				"$schema": {"$ref": "#/$defs/JACALSchemaIdentifierType"},
 				"Bundle": {"$ref": "#/$defs/BundleType"}
 			},
 			"additionalProperties": false
@@ -356,6 +359,7 @@ We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdS
 			"type": "object",
 			"required": ["Request"],
 			"properties": {
+				"$schema": {"$ref": "#/$defs/JACALSchemaIdentifierType"},
 				"Request": {"$ref": "#/$defs/RequestType"}
 			},
 			"additionalProperties": false
@@ -364,6 +368,7 @@ We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdS
 			"type": "object",
 			"required": ["Response"],
 			"properties": {
+				"$schema": {"$ref": "#/$defs/JACALSchemaIdentifierType"},
 				"Response": {"$ref": "#/$defs/ResponseType"}
 			},
 			"additionalProperties": false
@@ -372,6 +377,7 @@ We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdS
 			"type": "object",
 			"required": ["ShortIdSet"],
 			"properties": {
+				"$schema": {"$ref": "#/$defs/JACALSchemaIdentifierType"},
 				"ShortIdSet": {"$ref": "#/$defs/ShortIdSetType"}
 			},
 			"additionalProperties": false
@@ -380,6 +386,7 @@ We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdS
 			"type": "object",
 			"required": ["SharedVariableDefinition"],
 			"properties": {
+				"$schema": {"$ref": "#/$defs/JACALSchemaIdentifierType"},
 				"SharedVariableDefinition": {"$ref": "#/$defs/SharedVariableDefinitionType"}
 			},
 			"additionalProperties": false
@@ -393,7 +400,7 @@ We consider `PolicyType`, `BundleType`, `RequestType`, `ResponseType`, `ShortIdS
 	}
 }
 ```
-where `<subschema 1>`,`<subschema 2>`, etc. are the reusable JSON subschemas created by applying the ACAL model mapping rules described in Sections 5.1 and 5.2. For the rest of the document, the JSON object containing these subschemas is simply referred to as *the `$defs` object*.
+where `<subschema 1>`,`<subschema 2>`, etc. are the reusable JSON subschemas created by applying the ACAL model mapping rules described in Sections 5.1 and 5.2, and `JACALSchemaIdentifierType` is the definition of the `$schema` value ([Section 5.5](#55-specification-version)). For the rest of the document, the JSON object containing these subschemas is simply referred to as *the `$defs` object*.
 
 ## 5.1 Mapping ACAL simple types
 
@@ -1133,6 +1140,16 @@ In this example, we consider an ACAL implementation that supports two extensions
   }
   ```
 
+## 5.5 Specification Version
+
+A JACAL document MAY have a `$schema` property beside the property that holds its root object. Its value SHALL be a JACAL core schema identifier, `urn:oasis:names:tc:jacal:x.y:core:schema`, where `x.y` is the version of this specification that the document conforms to, `x` and `y` being decimal numbers without leading zeros. For this version the value is `urn:oasis:names:tc:jacal:1.0:core:schema` ([Annex C.1](#c1-jacal-schema-identifier)).
+
+The JACAL core schema of this version ([Annex D](#annex-d-json-schema-normative)) accepts a `$schema` value with major version 1 and any minor version, and rejects any other value. A processor MAY reject a document whose `$schema` property names a minor version higher than the highest minor version of JACAL 1 that the processor implements; a processor that accepts such a document processes it as a document of that highest minor version.
+
+A document without a `$schema` property does not state its version. Where the exchange in which a processor receives such a document determines its version, for example by the `version` parameter of a media type, that version applies; otherwise the processor SHALL document the version that it assumes.
+
+A later minor version of this specification may add constructs and values, but SHALL NOT give a new or different meaning to a document that is valid against the JACAL core schema of an earlier minor version with the same major version.
+
 -------
 
 # 6 Safety, Security and Privacy Considerations (non-normative)
@@ -1360,6 +1377,8 @@ The JACAL core schema is defined using this identifier (`$id`):
 
 `urn:oasis:names:tc:jacal:1.0:core:schema`
 
+The same identifier is the value of the `$schema` property of a JACAL document that conforms to this version ([Section 5.5](#55-specification-version)).
+
 ## C.2 Core Short-Identifier Set 
 
 This work product provides the standard JSON serialization of the ACAL
@@ -1507,6 +1526,7 @@ This is the first version of JACAL; its previous stage was Committee Specificati
 - Requirement keywords previously written in lowercase are written in uppercase, with the wording otherwise unchanged ([Section 5.1.2.1](#5121-identifiertype-pattern), [Section 5.2.1](#521-anytype-mapping-rule), [Section 5.4.2](#542-example-using-extensions-from-multiple-acal-profiles), [Section 5.4.3](#543-example-combining-a-custom-extension-with-a-standard-profile-defined-extension)), and in the `$comment` of `ContentType` in the core schema ("SHOULD add further restrictions"). The descriptions of `MediaType` and `ContentEncodingType` in the core schema say that the standard values SHALL be used whenever applicable, following [[ACAL-Core-1.0](#acal-core-10)] Sections 7.1.2.3.14 and 7.1.2.3.15. A lowercase "should" or "must" that states a condition or a consequence rather than a requirement stays lowercase, and in [Section 5.4](#54-jacal-extension-mechanism) "depending on which extensions the ACAL implementation shall support" reads "depending on which extensions the ACAL implementation supports".
 - The `Function` and `Apply` expression wrappers of the core schema do not allow additional properties, like the other wrappers; the `version` match pattern allows `+` only as the last component; a processor SHALL NOT accept the `Value` string of a special double unless the string is in the lexical space of `xs:double` (wording only); comments with issue numbers and TODO markers are removed from the schema, and [Section 2](#2-definitions-and-acronyms) no longer says that no terms are defined elsewhere.
 - The description of the core schema's structure in [Section 5](#5-syntax-normative-with-the-exception-of-the-schema-fragments) now shows the single-property wrapper object that the schema requires around a root object. A standalone short-identifier set or shared variable definition is a root object in the same way as a policy: the schema gains `ShortIdSet` and `SharedVariableDefinition` root forms, the core short-identifier set file is wrapped in a `ShortIdSet` property (csd01: a bare `ShortIdSetType` object), and the short-identifier set example of [Section 4.3](#43-example-short-identifier-set) is wrapped accordingly.
+- A JACAL document may have a `$schema` property beside its root property, naming the JACAL version that the document conforms to by its JACAL core schema identifier; the schema accepts the identifier with major version 1 and any minor version. A processor may reject a document naming a higher minor version than it implements, or process it as the highest minor version it implements, and documents the version it assumes for a document whose version is neither stated nor determined by the exchange. A later minor version does not change the meaning of a document valid against an earlier minor version's schema ([Section 5.5](#55-specification-version), [Annex C.1](#c1-jacal-schema-identifier)).
 - [Annex E](#annex-e-how-to-generate-html-and-pdf-versions) describes online generation by the repository's GitHub Actions workflow and offline generation with `pandoc/mkdocs.sh`, lists the tools that script requires, and no longer describes a Docker alternative.
 - Content types ([Section 5.3](#53-content-types-and-body-representations-optional)): for JSON content, `Body` SHALL be the JSON object or array, or, with `Encoding` `base64`, a string of Base64 data; for XML content, `Body` SHALL be a JSON string whose value is the XML document if `Encoding` is absent, and if `Encoding` is present its value SHALL be `base64` and `Body` SHALL be a JSON string of Base64 data that decodes to the XML document. Before, these were stated without a requirement keyword. JSON content may now be a JSON array; before, an array had to be wrapped in a JSON object. An implementation SHALL support a listed content type that a profile for which it claims conformance makes mandatory, and MAY support it otherwise; before, it supported a content type "if and only if" a profile made it mandatory, which did not allow optional support. YAML content (`application/yaml`) is a JSON string holding the YAML text, or base64; Base64 data decodes to the UTF-8 encoding of the document text ([[ACAL-Core-1.0](#acal-core-10)] Section 7.36).
 - A JSON processor SHALL reject a JSON object that represents an ACAL object and repeats a name ([Section 5.2](#52-mapping-complex-acal-types-uml-stereotype-datatype)).
