@@ -1197,6 +1197,8 @@ The following individuals were members of this committee during the creation of 
 
 This profile is ported from _XACML REST Profile Version 1.1_, edited by Rémon Sinnema.
 
+This work has been reviewed by: Claude-Opus-5.5, GPT-5.6-sol, and Grok-4.7 models using Red-Team validation techniques.
+
 
 ---
 
