@@ -93,7 +93,7 @@ and the abstract model separation itself.
 
 ### Identifier Namespace
 
-ACAL's own URN identifiers use the `urn:oasis:names:tc:acal:1.0:` prefix. Where a conformance table lists a deprecated XACML identifier for an item (under `urn:oasis:names:tc:xacml:1.0`/`2.0`/`3.0`, or `http://www.w3.org/2001/XMLSchema#` for the XML Schema data types), an implementation may recognize it as equivalent; an item ACAL redefined, and an item new in ACAL, has none (ACAL Core Section 11.2). `urn:oasis:names:tc:xacml:4.0` remains a reserved prefix (Section 11.2.2), and the XML namespace is `urn:oasis:names:tc:xacml:4.0:core:schema`.
+ACAL's own URN identifiers use the `urn:oasis:names:tc:acal:1.0:` prefix. Where a conformance table lists a deprecated XACML identifier for an item (under `urn:oasis:names:tc:xacml:1.0`/`2.0`/`3.0`, or `http://www.w3.org/2001/XMLSchema#` for the XML Schema data types), an implementation may recognize it as equivalent; in ACAL Core, an item ACAL redefined, and an item new in ACAL, has none, while a profile can list the XACML identifier of an item it has changed as an aid to migration (ACAL Core Section 11.2). `urn:oasis:names:tc:xacml:4.0` remains a reserved prefix (Section 11.2.2), and the XML namespace is `urn:oasis:names:tc:xacml:4.0:core:schema`.
 
 ### XPath Moved to a Profile
 
@@ -354,7 +354,7 @@ explicit about where each validation responsibility lives.
 | Core structural schema | XSD 1.1 | JSON Schema Draft 2020-12 | JSON Schema Draft 2020-12, serialized as YAML |
 | Higher-order constraint layer | Schematron or XSD 1.1 assertions | Partly in JSON Schema; partly implementation guidance | Separate YAML constraint catalog |
 | Short-identifier reference set | XML `ShortIdSet` | JSON `ShortIdSet` | YAML `ShortIdSet` |
-| Primitive literal typing | Effective `DataType` determines the concrete `ValueType` subtype behind the uniform `<Value>` surface | JSON booleans and numbers imply the fixed Boolean, Integer and Double literal types (an inherited numeric `DataType` other than integer overrides the integer reading); a JSON string is a String unless an inherited `DataType` other than string applies | Native YAML Core Schema scalar forms imply the fixed ACAL primitive literal types |
+| Primitive literal typing | Effective `DataType` determines the concrete `ValueType` subtype behind the uniform `<Value>` surface | JSON booleans and numbers imply the fixed Boolean, Integer and Double literal types (an inherited numeric `DataType` other than integer overrides the integer reading); a bare JSON string is a String unless an inherited `DataType` other than string applies, and is not valid under an inherited standard Boolean, Integer or Double `DataType` (the `Value` string of a typed object stays valid) | Native YAML Core Schema scalar forms imply the fixed ACAL primitive literal types |
 | XPath Profile | Present | Present | Present |
 | JSONPath Profile | Present | Present | Present |
 | Profile extension composition | Via XSD imports | `$dynamicRef`/`$dynamicAnchor` | Same mechanism as JACAL, with explicit composition schema examples |

@@ -640,7 +640,7 @@ definitions remain those of [[ACAL-Core-1.0](#acal-core-10)] Section 7.1.
 | `String` | YAML string scalar | Quote when required by [Section 5.1.3](#513-string-quoting) |
 | `Boolean` | YAML boolean scalar | Any Core Schema spelling ([Section 5.1.2](#512-core-schema)) |
 | `Integer` | YAML integer scalar | MUST resolve as integer under the Core Schema |
-| `Double` | YAML float scalar | MUST resolve as float under the Core Schema, except for an integer scalar under an explicit or inherited standard ACAL Double `DataType` ([Section 5.4.4.3](#5443-double)) and for the `Value` string of a mapping with that `DataType` ([Section 5.4.4.3](#5443-double)) |
+| `Double` | YAML float scalar | MUST resolve as float under the Core Schema, except for an integer scalar under an explicit or inherited standard ACAL Double `DataType` ([Section 5.4.4.3](#5443-double)) and for the `Value` string of a mapping whose own `DataType` is the standard ACAL Double ([Section 5.4.4.3](#5443-double)) |
 | `NonNegativeInteger` | YAML integer scalar whose value is zero or more |
 | `URI`| YAML string scalar matching the same syntax as JSON schema's `format` assertion set to `uri`|
 
@@ -982,17 +982,26 @@ that `DataType` MUST match the fixed data type of the resulting concrete literal
 
 #### 5.4.4.4 String and Other Lexical Data Types
 
-1. A YAML string scalar represents either:
+1. A YAML string scalar represents one of:
    1. `LiteralStringType`, if no inherited or explicit non-string
       `DataType` applies
    2. a `LiteralXxxType` object ([[ACAL-Core-1.0](#acal-core-10)] Section 7.24), if an inherited or explicit ACAL
-      lexical `DataType` such as `anyURI`, `date`, or `rfc822Name`
-      applies
+      lexical `DataType` other than the standard ACAL Boolean, Integer,
+      Double and String applies, such as `anyURI`, `date`, or
+      `rfc822Name`
+   3. `LiteralIntegerType` or `LiteralDoubleType`, as the `Value` string
+      of a mapping whose own `DataType` is the standard ACAL Integer or
+      Double ([Section 5.4.4.2](#5442-integer), [Section 5.4.4.3](#5443-double))
 2. If a YAML string scalar is used with an explicit or inherited
    `DataType`, that string MUST satisfy the lexical constraints of the
    effective ACAL data type.
 3. A standard String value SHALL NOT be represented as a `ValueType`
    mapping with `DataType` and `Value`.
+4. Apart from the `Value` string of a mapping whose own `DataType` is
+   the standard ACAL Integer or Double, a YAML string scalar SHALL NOT
+   represent a value whose inherited `DataType` is the standard ACAL
+   Integer or Double; [Section 5.4.4.2](#5442-integer) and
+   [Section 5.4.4.3](#5443-double) give the forms of those values.
 
 #### 5.4.4.5 Scalar Resolution and DataType Precedence
 
