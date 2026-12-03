@@ -148,8 +148,8 @@ Copyright © OASIS Open 2026. All Rights Reserved.  For license and copyright in
   - [C.1 Profile Identifiers](#c1-profile-identifiers)
   - [C.2 Link Relation Types](#c2-link-relation-types)
 - [Annex D IANA Considerations](#annex-d-iana-considerations)
-  - [D.1 The application/jacal+json Media Type](#d1-the-applicationjacaljson-media-type)
-  - [D.2 The application/yacal+yaml Media Type](#d2-the-applicationyacalyaml-media-type)
+  - [D.1 The application/acal+json Media Type](#d1-the-applicationacaljson-media-type)
+  - [D.2 The application/acal+yaml Media Type](#d2-the-applicationacalyaml-media-type)
   - [D.3 The application/xacml+xml Media Type](#d3-the-applicationxacmlxml-media-type)
 - [Annex E How to generate HTML and PDF versions](#annex-e-how-to-generate-html-and-pdf-versions)
   - [Online generation](#online-generation)
@@ -272,7 +272,7 @@ The following substantive changes and decisions apply relative to that source:
 - **Identifier namespace.** The three functionality identifiers use the `urn:oasis:names:tc:acal:1.0:` prefix, with the XACML 3.0 identifier recorded as a deprecated equivalent, per the standard ACAL convention ([Section 9.2.1](#921-profile-identifiers)): `urn:oasis:names:tc:xacml:3.0:profile:rest:http` → `urn:oasis:names:tc:acal:1.0:profile:rest:http`, and likewise for `home` and `pdp`.
 - **New link relation types, with the XACML ones kept as deprecated.** The link relation types are `https://docs.oasis-open.org/acal/ns/relation/home` and `https://docs.oasis-open.org/acal/ns/relation/pdp` ([Section 5.2](#52-link-relations)), in place of `http://docs.oasis-open.org/xacml/ns/relation/home` and `http://docs.oasis-open.org/xacml/ns/relation/pdp`. Because a link relation type is a string a client compares, not an identifier subject to ACAL identifier equality, [Section 5.2](#52-link-relations) says how a server keeps deployed clients working: it MAY give a link both relation types, and a client SHOULD recognize both.
 - **The entry point is renamed the Home Resource.** [[ACAL-Core-1.0](#acal-core-10)] Section 7.48 already calls the policy that a `BundleType` object's `PolicyReference` names "the entry point of evaluation", and Section 8.13 calls that property "the entry-point reference"; and the ACAL RBAC Profile's Section 5.3.5 is titled "The PDP Entry Point". The HTTP resource is renamed the **Home Resource**, which matches the source's own identifier (`…:rest:home`) and link relation (`…/relation/home`). Its requirements are otherwise unchanged.
-- **Media types for the three ACAL representations.** [[XACML-REST](#xacml-rest)] §2.3 says that XACML requests and responses SHOULD use media types registered for XACML, and §2.3.3 that "XACML media types MUST support a version parameter". [Section 6.1](#61-media-types) names one media type per ACAL representation, each with a `version` parameter: `application/xacml+xml; version=4.0` for XACML [[RFC7061](#rfc7061)], and two new types, `application/jacal+json; version=1.0` and `application/yacal+yaml; version=1.0`, whose registration templates are in [Annex D](#annex-d-iana-considerations). The source's SHOULD becomes a SHALL for the media type of these three representations, a sender SHOULD include the `version` parameter in `Content-Type`, and a server reads a missing `version` as the version that a JACAL or YACAL `$schema` member names, or else as the latest version it supports; other representations are outside the scope of this profile. No media type registered before this profile identifies a JACAL or YACAL document: `application/vnd.xacml+json` is a vendor-tree registration for the JSON Profile of XACML 3.0, a different format, and no `+yaml` type for XACML or ACAL exists.
+- **Media types for the three ACAL representations.** [[XACML-REST](#xacml-rest)] §2.3 says that XACML requests and responses SHOULD use media types registered for XACML, and §2.3.3 that "XACML media types MUST support a version parameter". [Section 6.1](#61-media-types) names one media type per ACAL representation, each with a `version` parameter: `application/xacml+xml; version=4.0` for XACML [[RFC7061](#rfc7061)], and two new types, `application/acal+json; version=1.0` and `application/acal+yaml; version=1.0`, whose registration templates are in [Annex D](#annex-d-iana-considerations). The source's SHOULD becomes a SHALL for the media type of these three representations, a sender SHOULD include the `version` parameter in `Content-Type`, and a server reads a missing `version` as the version that a JACAL or YACAL `$schema` member names, or else as the latest version it supports; other representations are outside the scope of this profile. No media type registered before this profile identifies a JACAL or YACAL document: `application/vnd.xacml+json` is a vendor-tree registration for the JSON Profile of XACML 3.0, a different format, and no `+yaml` type for XACML or ACAL exists.
 - **No representation is mandatory; a server supports at least one.** [[XACML-REST](#xacml-rest)] §2.2.2 says that a server "MUST support `<Request>` from XACML core", although its §2.3 already pointed to other registered representations, such as the JSON Profile of XACML. ACAL's three representations are representations of one model, so [Section 9.2.2](#922-media-types) requires a server to support at least one of XACML 4.0, JACAL 1.0 and YACAL 1.0, and none in particular. A client and a server therefore share a representation only if the server supports one that the client does. The profile does not require a server to disclose which it supports; a client can learn it from the server's documentation, or from an `Accept` header field that a server MAY send with a 415 response ([Section 6.2](#62-content-negotiation)), and otherwise has to know it in advance. The profile also states what the source implied: a server is able to return the ACAL Response in each representation it accepts requests in.
 - **The SAML decision query is carried forward unchanged.** [[XACML-REST](#xacml-rest)] §2.2.2 lets a server accept a SAML `XACMLAuthzDecisionQuery` in place of a `<Request>`, three of its test assertions (`pdp:saml:status`, `pdp:saml:body`, `pdp:saml:invalid`) cover that option, and its §3.4 relies on the same profile for non-repudiation. No ACAL version of that profile is part of this work, so [Section 5.4.1](#541-decision-request) and [Section 8.4](#84-integrity-and-non-repudiation) keep the option and the reliance by reference to the XACML 3.0 profile, now cited at its current stage, _XACML SAML Profile Version 2.0_, Committee Specification 02 [[SAML4XACML](#saml4xacml)] (the source cites the 2010 Committee Specification 01, titled _SAML 2.0 Profile of XACML, Version 2.0_). Its query carries an XACML 3.0 request in the namespace `urn:oasis:names:tc:xacml:3.0:core:schema:wd-17`, not an ACAL Request, and is processed as that profile specifies. Three things are added: a server that accepts the query documents the media types of the query and of its response, which the source left unnamed, and labels the response with its documented media type; the query's media type is not one of the ACAL media types, so that [Section 5.4.2](#542-status-codes) can tell the query from an ACAL Request, and the ACAL `version` rules do not apply to either; [Section 5.4.2](#542-status-codes) gives the query its own 400 test, a schema test, with the document element `XACMLAuthzDecisionQuery` in the namespace `urn:oasis:names:tc:xacml:3.0:profile:saml2.0:v2:schema:protocol:wd-14` and no schema construct set aside; and the source's "the request's `ID`" is read as the query's `ID`. [Section 8.4](#84-integrity-and-non-repudiation) carries the source's §3.4, including that the audit trail needs to be at least tamper-evident, and adds that TLS alone gives no evidence a third party can verify later.
 - **An invalid request is split by where it fails.** [[XACML-REST](#xacml-rest)]'s test assertion `pdp:xacml:invalid` requires status code 400 for "an invalid XACML request", but no sentence of its body states that rule: the body requires 400 only for a body that "doesn't match the Content-Type" (§2.3.3). ACAL Core, for its part, makes some valid requests syntax errors (for example, several `RequestEntity` objects with the same `Category` at a PDP that does not implement [[ACAL-Multiple-1.0](#acal-multiple-10)], [[ACAL-Core-1.0](#acal-core-10)] Section 7.33), returns `Indeterminate` when the PDP cannot make a decision ([[ACAL-Core-1.0](#acal-core-10)] Section 8.15), and says that the `syntax-error` status code may represent a problem "with the request context" ([[ACAL-Core-1.0](#acal-core-10)] Section 7.44). [Section 5.4.2](#542-status-codes) now states both in the body: 400 when the content cannot be parsed as the indicated representation, is not an ACAL Request, or fails that representation's schema with its assertions, identity constraints and `uniqueItems` set aside, or, for JACAL or YACAL, has a `$schema` member that contradicts the `version` parameter or names a version that the server does not implement, unless it is a minor version higher than the highest minor version of that major version that the server implements and the server accepts the content, as [Section 5.4.2](#542-status-codes) defines; and 200 with an ACAL Response for every other error, including those constructs and the rules a representation states outside its schema. It also assigns the source's unexplained 415 to a missing `Content-Type`, an unaccepted media type or `version`, or an unsupported `Content-Encoding`, classes a document that is not an ACAL Request as 400, sets XML Schema assertions and identity constraints and JSON Schema `uniqueItems` aside from the 400 test, so that, for example, two attributes with the same `(AttributeId, DataType, Issuer)`, which only the XML Schema rejects, get status code 200 in all three representations (a rule that one schema encodes by an assertion and another by `maxItems` can still fall on different sides), and gives the order in which the status codes apply.
@@ -406,8 +406,8 @@ An ACAL Request or ACAL Response in one of the three representations below SHALL
 | Representation | Media type | Specification of the media type |
 | :--- | :--- | :--- |
 | XACML 4.0 [[XACML-Core-4.0](#xacml-core-40)] | `application/xacml+xml; version=4.0` | [[RFC7061](#rfc7061)]; see [Annex D.3](#d3-the-applicationxacmlxml-media-type) |
-| JACAL 1.0 [[JACAL-Core-1.0](#jacal-core-10)] | `application/jacal+json; version=1.0` | [Annex D.1](#d1-the-applicationjacaljson-media-type) |
-| YACAL 1.0 [[YACAL-Core-1.0](#yacal-core-10)] | `application/yacal+yaml; version=1.0` | [Annex D.2](#d2-the-applicationyacalyaml-media-type) |
+| JACAL 1.0 [[JACAL-Core-1.0](#jacal-core-10)] | `application/acal+json; version=1.0` | [Annex D.1](#d1-the-applicationacaljson-media-type) |
+| YACAL 1.0 [[YACAL-Core-1.0](#yacal-core-10)] | `application/acal+yaml; version=1.0` | [Annex D.2](#d2-the-applicationacalyaml-media-type) |
 
 The `version` parameter of each of these media types identifies the version of the representation specification that the content conforms to. A sender SHOULD include it in a `Content-Type` header field. A server that receives content labelled with one of these media types without a `version` parameter SHALL treat the content as the version that its `$schema` member names, for JACAL or YACAL content whose `$schema` member names a version ([[JACAL-Core-1.0](#jacal-core-10)] Section 5.5, [[YACAL-Core-1.0](#yacal-core-10)] Section 5.2.5), and otherwise as the latest version of that representation that the server supports. In an `Accept` header field the parameter MAY be omitted. A parameter name is case-insensitive ([[RFC6838](#rfc6838)] Section 4.3). [Section 5.4.2](#542-status-codes) rule 4 says how a server treats a `$schema` member that differs from the `version` parameter or names a version that the server does not implement.
 
@@ -482,8 +482,8 @@ The client follows the link with relation type `https://docs.oasis-open.org/acal
 ```http
 POST /authorization/pdp HTTP/1.1
 Host: pdp.example.com
-Content-Type: application/jacal+json; version=1.0
-Accept: application/jacal+json; version=1.0
+Content-Type: application/acal+json; version=1.0
+Accept: application/acal+json; version=1.0
 
 {
     "Request": {
@@ -524,7 +524,7 @@ The server evaluates the request and responds with the decision:
 
 ```http
 HTTP/1.1 200 OK
-Content-Type: application/jacal+json; version=1.0
+Content-Type: application/acal+json; version=1.0
 Cache-Control: no-store
 
 {
@@ -598,8 +598,8 @@ In YACAL 1.0, they are:
 ```http
 POST /authorization/pdp HTTP/1.1
 Host: pdp.example.com
-Content-Type: application/yacal+yaml; version=1.0
-Accept: application/yacal+yaml; version=1.0
+Content-Type: application/acal+yaml; version=1.0
+Accept: application/acal+yaml; version=1.0
 
 Request:
   RequestEntity:
@@ -625,7 +625,7 @@ Request:
 
 ```http
 HTTP/1.1 200 OK
-Content-Type: application/yacal+yaml; version=1.0
+Content-Type: application/acal+yaml; version=1.0
 Cache-Control: no-store
 
 Response:
@@ -643,8 +643,8 @@ The content of the following request is not a JSON text (the closing brace of th
 ```http
 POST /authorization/pdp HTTP/1.1
 Host: pdp.example.com
-Content-Type: application/jacal+json; version=1.0
-Accept: application/jacal+json; version=1.0
+Content-Type: application/acal+json; version=1.0
+Accept: application/acal+json; version=1.0
 
 { "Request": { "RequestEntity": [ ] }
 ```
@@ -661,8 +661,8 @@ The content of the next request is valid JACAL, but it has two `RequestEntity` o
 ```http
 POST /authorization/pdp HTTP/1.1
 Host: pdp.example.com
-Content-Type: application/jacal+json; version=1.0
-Accept: application/jacal+json; version=1.0
+Content-Type: application/acal+json; version=1.0
+Accept: application/acal+json; version=1.0
 
 {
     "Request": {
@@ -682,7 +682,7 @@ Accept: application/jacal+json; version=1.0
 
 ```http
 HTTP/1.1 200 OK
-Content-Type: application/jacal+json; version=1.0
+Content-Type: application/acal+json; version=1.0
 Cache-Control: no-store
 
 {
@@ -768,8 +768,8 @@ A server MUST accept at the PDP Resource an ACAL Request, and be able to return 
 | Media type | Representation | M/O |
 | :--- | :--- | :--- |
 | application/xacml+xml; version=4.0 | XACML 4.0 | O |
-| application/jacal+json; version=1.0 | JACAL 1.0 | O |
-| application/yacal+yaml; version=1.0 | YACAL 1.0 | O |
+| application/acal+json; version=1.0 | JACAL 1.0 | O |
+| application/acal+yaml; version=1.0 | YACAL 1.0 | O |
 
 ### 9.2.3 Link Relations
 
@@ -1015,11 +1015,11 @@ The namespace document at `https://docs.oasis-open.org/acal/ns/relation/` descri
 
 This annex gives the information required to register two media types in the standards tree, by OASIS, under the "Specification Required" policy ([[RFC6838](#rfc6838)] Section 3.1), using the template of [[RFC6838](#rfc6838)] Section 5.6. Each type identifies every document of its representation (a policy, a bundle, a request, a response, a short identifier set or a shared variable definition), as the representation specification defines it; this profile uses only requests and responses. This annex also describes how this profile uses the existing `application/xacml+xml` registration. The link relation types of [Annex C.2](#c2-link-relation-types) are extension relation types ([[RFC8288](#rfc8288)] Section 2.1.2) and need no IANA registration.
 
-## D.1 The application/jacal+json Media Type
+## D.1 The application/acal+json Media Type
 
 Type name: application
 
-Subtype name: jacal+json
+Subtype name: acal+json
 
 Required parameters: N/A
 
@@ -1029,7 +1029,7 @@ Encoding considerations: binary; the same as for `application/json` [[RFC8259](#
 
 Security considerations: Content of this type is an ACAL document (a policy, a bundle, a request, a response, a short identifier set or a shared variable definition) and does not contain executable content. A request or response describes subjects and their access and can be sensitive; a policy determines access and its integrity is important. See [[ACAL-Core-1.0](#acal-core-10)] Section 10 and [[RFC8259](#rfc8259)] Section 12; for requests and responses carried over HTTP, also Section 8 of this document.
 
-Interoperability considerations: The content is a JSON object with one property, named `Policy`, `Bundle`, `Request`, `Response`, `ShortIdSet` or `SharedVariableDefinition`, and optionally a `$schema` property that names the JACAL version, as [[JACAL-Core-1.0](#jacal-core-10)] specifies. The same ACAL content can also be represented in XML (`application/xacml+xml`) and YAML (`application/yacal+yaml`).
+Interoperability considerations: The content is a JSON object with one property, named `Policy`, `Bundle`, `Request`, `Response`, `ShortIdSet` or `SharedVariableDefinition`, and optionally a `$schema` property that names the JACAL version, as [[JACAL-Core-1.0](#jacal-core-10)] specifies. The same ACAL content can also be represented in XML (`application/xacml+xml`) and YAML (`application/acal+yaml`).
 
 Published specification: [[JACAL-Core-1.0](#jacal-core-10)], which defines the format. This document carries the registration and specifies the use of the media type in the exchange between a PEP and a PDP.
 
@@ -1056,11 +1056,11 @@ Change controller: OASIS
 
 Provisional registration? (standards tree only): N/A
 
-## D.2 The application/yacal+yaml Media Type
+## D.2 The application/acal+yaml Media Type
 
 Type name: application
 
-Subtype name: yacal+yaml
+Subtype name: acal+yaml
 
 Required parameters: N/A
 
@@ -1070,7 +1070,7 @@ Encoding considerations: binary; the same as for `application/yaml` [[RFC9512](#
 
 Security considerations: Content of this type is an ACAL document (a policy, a bundle, a request, a response, a short identifier set or a shared variable definition) and does not contain executable content. [[YACAL-Core-1.0](#yacal-core-10)] restricts the YAML features a document may use. A request or response describes subjects and their access and can be sensitive; a policy determines access and its integrity is important. See [[ACAL-Core-1.0](#acal-core-10)] Section 10 and [[RFC9512](#rfc9512)] Section 4; for requests and responses carried over HTTP, also Section 8 of this document.
 
-Interoperability considerations: The content is a YAML document whose root is a mapping with one key that identifies the document type, and optionally a `$schema` key that names the YACAL version, as [[YACAL-Core-1.0](#yacal-core-10)] specifies. The same ACAL content can also be represented in XML (`application/xacml+xml`) and JSON (`application/jacal+json`).
+Interoperability considerations: The content is a YAML document whose root is a mapping with one key that identifies the document type, and optionally a `$schema` key that names the YACAL version, as [[YACAL-Core-1.0](#yacal-core-10)] specifies. The same ACAL content can also be represented in XML (`application/xacml+xml`) and JSON (`application/acal+json`).
 
 Published specification: [[YACAL-Core-1.0](#yacal-core-10)], which defines the format. This document carries the registration and specifies the use of the media type in the exchange between a PEP and a PDP.
 
