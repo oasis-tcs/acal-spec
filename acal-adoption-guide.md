@@ -15,14 +15,14 @@ It is intended to be useful to:
 
 This guide is explanatory and informative. It does not replace any normative
 specification. All normative conformance requirements are defined in ACAL Core
-(`acal-core-v1.0.md`) and the respective representation specifications.
+(`acal-core-v1.0.md`), the respective representation specifications and the profile specifications.
 
 ---
 
 ## What is ACAL: The Abstract Successor to XACML
 
 ACAL (Attribute-Centric Authorization Language) Version 1.0 is the successor to
-XACML 3.0, produced by the OASIS XACML Technical Committee.
+XACML 3.0, produced by the OASIS ACAL [XACML] Technical Committee.
 
 The central architectural decision in ACAL is the separation of policy semantics from
 serialization syntax. XACML 3.0 expressed everything in XML — the abstract model and
@@ -30,8 +30,8 @@ the concrete representation were fused into a single specification. This made it
 impossible to express the same policy in another format without building an entirely
 new specification from scratch.
 
-ACAL addresses this by defining an *abstract model* in UML that captures all policy
-semantics without reference to any serialization format. Concrete representations —
+ACAL addresses this by defining an *abstract model*, in prose and UML, and the processing
+that applies to it, without reference to any serialization format. Concrete representations —
 XML, JSON, YAML — are then defined as separate companion specifications that map the
 abstract model to a particular format. This is the same design pattern used by many
 modern standards (ASN.1, Protobuf, OpenAPI) where the information model and the
@@ -46,8 +46,8 @@ The result is a specification family:
 | ACAL Core – JSON Representation Profile v1.0 | JSON serialization of ACAL | JACAL v1.0 |
 | ACAL Core – YAML Representation Profile v1.0 | YAML serialization of ACAL | YACAL v1.0 |
 
-ACAL is the authoritative source for all policy semantics, evaluation behavior,
-conformance requirements, and standard identifier definitions. Each representation
+ACAL Core is the authoritative source for the abstract model, its evaluation behavior,
+conformance requirements, and its standard identifier definitions; each representation and profile is authoritative for its own mapping, processing, conformance and identifiers. Each representation
 specification maps that abstract model to its format and defines any format-specific
 processing rules.
 
@@ -70,7 +70,7 @@ separation itself.
 |---|---|---|
 | Policy hierarchy | `Policy` and `PolicySet` are distinct constructs | `Policy` absorbs `PolicySet`; a policy may directly contain nested policies |
 | Target syntax | `AnyOf / AllOf / Match` nested structure | A single Boolean expression — the same structure as a Rule `Condition` |
-| Rule target | Rules have their own `Target` | Rules have no target; targeting is done at the policy level |
+| Rule target | Rules have their own `Target` | Rules have no target; the policy `Target` sets the policy's applicability, and a rule's `Condition` its own |
 | Obligations and Advice | `ObligationExpression` and `AdviceExpression` are separate, under separate wrapper elements | `NoticeExpression` is a single unified type; the `IsObligation` flag distinguishes obligation from advice |
 | Combiner parameters | `CombinerParameter` supported | Removed |
 | Combining algorithms | Rule combining and policy combining are separate sets, including `only-one-applicable` | A single unified set; legacy algorithms removed |
@@ -82,7 +82,7 @@ separation itself.
 |---|---|
 | Short identifiers (`ShortIdSet`) | User-defined aliases for long URIs, reducing verbosity throughout policies; a standard ACAL short-identifier set is provided for ACAL Core's identifiers |
 | `QuantifiedExpression` | `ForAny`, `ForAll`, `Map`, and `Select` expressions, incorporating concepts from the XACML 3.0 Entities Profile |
-| `Entity` data type | Abstract entity references, also from the Entities Profile |
+| `Entity` data type | Structured values (attributes and/or content, without a category), also from the Entities Profile |
 | `SharedVariableDefinition` | Reusable parameterized variable definitions, shareable across policies in a `Bundle` |
 | `Bundle` | A portable container for policies, shared variable definitions, and short identifier sets; facilitates cross-PDP policy exchange |
 | New functions | Ternary conditional (`ternary-if`); sum, average, min, and max aggregate functions |
@@ -906,8 +906,8 @@ Policy:
   a polymorphic container that can hold `Rule`, `Policy`, or `PolicyReference` objects,
   and JACAL/YACAL require an explicit named container for polymorphic sequences.
 - XML does not have a named `CombinerInput` element — the ordering and mixing of
-  `<Rule>` elements and nested `<Policy>` elements is positional and implicit using
-  substitution groups.
+  `<Rule>` elements and nested `<Policy>` elements is positional and implicit, as an `xs:choice`
+  of the subtype elements.
 - The policy has no explicit `Target` here; it applies to any request. A `Target`
   could be added as a sibling of `CombiningAlgId` using the same boolean `Apply`
   expression pattern shown in the conditions above.
@@ -1820,8 +1820,8 @@ AttributeDesignator:
 - For XACML 3.0 migrators: remove `DataType` from each `AttributeValue` and add it
   to the enclosing `Attribute`. If your XACML 3.0 policies have mixed-type attributes
   (even accidentally), split them into separate single-type attributes before migrating.
-- The `DataType` on an `AttributeDesignator` in a policy must match the `DataType`
-  declared on the corresponding `Attribute` in the request. If they do not match, the
+- The effective data type of an `AttributeDesignator` in a policy (ACAL Core Section 7.15) must match the effective
+  data type of the corresponding `Attribute` in the request (ACAL Core Section 7.18). If they do not match, the
   attribute will not be found.
 - `DataType` is optional on `Attribute`, where it defaults to `urn:oasis:names:tc:acal:1.0:data-type:string`, and on `AttributeDesignator`, where an omitted `DataType` is determined by ACAL Core Section 7.15 (for example from the data type the designator's context expects) and is `string` only when nothing else determines it.
 
@@ -2180,7 +2180,7 @@ the core schema's extensible types.
 JACAL uses a single-key object to identify the type of any polymorphic value. Every
 entry in a `CombinerInput` array, every entry in an `Argument` array, and every
 `Condition` or `Target` value is a mapping with exactly one key — the type name. The
-value under that key is the type's content object.
+value under that key is that type's JSON value: an object, or a scalar for a primitive `Value`.
 
 Examples: `{"Rule": {...}}`, `{"Apply": {...}}`, `{"Value": "doctor"}`,
 `{"AttributeDesignator": {...}}`, `{"ForAny": {...}}`.
@@ -2205,9 +2205,9 @@ schema examples.
 **Integer values in JSON**
 
 Bare JSON integers (e.g. `9`, `17`) are valid as literal integer arguments where the
-context implies `LiteralIntegerType`. An explicit `DataType` is not needed for
-`boolean`, `integer`, or `number` (double) — these are inferred from the JSON type.
-For other data types, a `{"DataType": "...", "Value": "..."}` object form is used.
+context implies `LiteralIntegerType`. JACAL Section 5.2.2.1 gives the forms: a boolean or string is a bare JSON
+scalar; an integer is a JSON integer, or a typed object whose `Value` is an `xs:integer` string; a double is a JSON number with a non-zero fractional part and no `DataType` property, any JSON number under an explicit or
+inherited standard Double `DataType`, or a typed object whose `Value` is an `xs:double` string (the form a JACAL generator must use for infinity and NaN); other data types use a `{"DataType": "...", "Value": "..."}` object or, under an inherited `DataType`, a bare string.
 
 ---
 
@@ -2271,9 +2271,9 @@ changes and additionally translate the serialization format.
 - [ ] **Replace `PolicySet` with `Policy`**: every `<PolicySet>` becomes a `<Policy>`.
   Its `Policy` children become entries in the outer `Policy`'s `CombinerInput`.
   `PolicyCombiningAlgId` becomes `CombiningAlgId`.
-- [ ] **Remove rule `Target` elements**: rules no longer have targets. Move any
-  rule-level targeting logic into the enclosing policy's `Target` or merge it into the
-  rule's `Condition`.
+- [ ] **Remove rule `Target` elements**: rules no longer have targets. Merge each
+  rule's target into that rule's `Condition`; move it to the enclosing policy's `Target` only when it is
+  meant to constrain every child of that policy (rule, nested policy and policy reference).
 - [ ] **Rewrite `Target` expressions**: replace every `<AnyOf><AllOf><Match>` block
   with an equivalent `<Apply>` boolean expression tree. A `<Match>` becomes the bag test it performed: for example `string-is-in` for a `string-equal` match (Example 5), or `any-of` over the match function in general.
 - [ ] **Unify obligations and advice**: replace `<ObligationExpressions>` /
@@ -2354,9 +2354,9 @@ JSONPath-based `AttributeSelector` must claim the JSONPath Profile. Neither is
 required for core or representation conformance.
 
 Optional features within the core (marked O in the conformance table of ACAL Core Section 11.2.1) include: `Bundle`, `QuantifiedExpression` types,
-`AttributeSelector`, `EntityAttributeSelector` and `SharedVariableDefinition`. An implementation that does not
-support an optional feature must handle a document containing that feature in
-accordance with the error-handling rules defined in ACAL Core.
+`AttributeSelector`, `EntityAttributeSelector` and `SharedVariableDefinition`. Where ACAL Core states an error for an unsupported optional feature
+(for example, Section 7.33 makes repeated `RequestEntity` categories a syntax error unless the
+PDP implements the Multiple Decision Profile), an implementation that does not support the feature follows that rule.
 
 ---
 
