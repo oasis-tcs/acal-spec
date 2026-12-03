@@ -33,8 +33,8 @@ representation were fused into a single specification. This made it
 impossible to express the same policy in another format without building
 an entirely new specification from scratch.
 
-ACAL addresses this by defining an *abstract model* in UML that
-captures all policy semantics without reference to any serialization
+ACAL addresses this by defining an *abstract model*, in prose and UML, and the
+processing that applies to it, without reference to any serialization
 format. Concrete representations — XML, JSON, YAML — are then defined
 as separate companion specifications that map the abstract model to a
 particular format. This is the same design pattern used by many modern
@@ -233,7 +233,7 @@ JACAL v1.0 is the JSON representation of ACAL.
 |---|---|
 | Schema mechanism | JSON Schema Draft 2020-12, using `$dynamicRef`/`$dynamicAnchor` for profile extensibility |
 | Type discrimination | Wrapper keys identify polymorphic types by name (`"Apply": {...}` inside `Apply`'s own `Argument` array; `"Rule": {...}` inside `Policy`'s `CombinerInput` array) rather than by element name as XML does |
-| Literal typing | JSON booleans, integers, and non-integer numbers imply the fixed ACAL primitive literal types; strings rely on context or explicit `DataType` when needed |
+| Literal typing | JSON booleans, integers, and non-integer numbers imply the fixed ACAL primitive literal types (an inherited numeric `DataType`, such as the standard Double, overrides the integer reading); strings rely on context or explicit `DataType` when needed |
 | Namespace handling | Not applicable; namespaced identifiers are plain string URIs |
 | Short identifier support | Present; `{name}` notation in string values |
 | Validation toolchain | Any JSON Schema Draft 2020-12 validator (e.g. jsonschema by Sourcemeta, AJV) |
@@ -354,7 +354,7 @@ explicit about where each validation responsibility lives.
 | Core structural schema | XSD 1.1 | JSON Schema Draft 2020-12 | JSON Schema Draft 2020-12, serialized as YAML |
 | Higher-order constraint layer | Schematron or XSD 1.1 assertions | Partly in JSON Schema; partly implementation guidance | Separate YAML constraint catalog |
 | Short-identifier reference set | XML `ShortIdSet` | JSON `ShortIdSet` | YAML `ShortIdSet` |
-| Primitive literal typing | Effective `DataType` determines the concrete `ValueType` subtype behind the uniform `<Value>` surface | Native JSON primitive forms imply the fixed ACAL primitive literal types | Native YAML Core Schema scalar forms imply the fixed ACAL primitive literal types |
+| Primitive literal typing | Effective `DataType` determines the concrete `ValueType` subtype behind the uniform `<Value>` surface | JSON booleans and numbers imply the fixed Boolean, Integer and Double literal types (an inherited numeric `DataType` other than integer overrides the integer reading); a JSON string is a String unless an inherited `DataType` other than string applies | Native YAML Core Schema scalar forms imply the fixed ACAL primitive literal types |
 | XPath Profile | Present | Present | Present |
 | JSONPath Profile | Present | Present | Present |
 | Profile extension composition | Via XSD imports | `$dynamicRef`/`$dynamicAnchor` | Same mechanism as JACAL, with explicit composition schema examples |

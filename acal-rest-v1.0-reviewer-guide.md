@@ -85,7 +85,7 @@ The profile draws the line by schema construct, so that it can be tested mechani
 
 ### The test assertions are folded into the body
 
-The source carries eleven test assertions in the OASIS Test Assertions Model. No other ACAL specification does. Three (`http:client`, `http:server`, `home:documentation`) restate body requirements; five (`pdp:xacml:status`, `pdp:xacml:body` and the three `pdp:saml:*`) had no body sentence, and the body now states them; and three disagreed with the body:
+The source carries eleven test assertions in the OASIS Test Assertions Model. No other ACAL specification does. Three (`http:client`, `http:server`, `home:documentation`) restate body requirements; five (`pdp:xacml:status`, `pdp:xacml:body` and the three `pdp:saml:*`) had no body sentence, and the body now states them; and the remaining three were handled as follows:
 
 - `home:pdp` said SHOULD link to the PDP, and the body says MUST. MUST is kept.
 - `home:status` required 200 with no body sentence behind it. It is not carried.
@@ -140,11 +140,11 @@ The source cites the 2014 HTTP RFCs (7230, 7231, 7234, 7235), which RFC 9110, 91
 
 | Area | Change |
 |---|---|
-| Object types and schemas | None. Requests and responses are unchanged ACAL Core objects. |
+| Object types and schemas | None added. Apart from the optional SAML decision query, requests and responses are unchanged ACAL Core objects. |
 | Media types | One per representation; a server supports at least one, none mandatory. `application/acal+json` and `application/acal+yaml` are new and need IANA registration by OASIS. |
 | Link relation types | New `https://docs.oasis-open.org/acal/ns/relation/*`, unversioned on purpose. The XACML ones stay usable. They need an OASIS namespace document. |
 | Terminology | *Entry point* becomes *Home Resource*. |
 | SAML | The `XACMLAuthzDecisionQuery` option and the non-repudiation pointer are carried forward, by reference to the XACML SAML Profile Version 2.0 CS02 (XACML 3.0 content). |
-| Invalid requests | 415 for a missing `Content-Type`, or an unaccepted media type, `version` or `Content-Encoding`; 400 for ACAL content that does not parse, is not a `Request`, fails its schema with assertions, identity constraints and `uniqueItems` set aside, or carries a JACAL or YACAL `$schema` member that contradicts the `version` parameter or names a version that the server does not implement, unless it is a minor version higher than the highest minor version of that major version that the server implements and the server accepts the content, or for a SAML query that fails the SAML 400 test; otherwise 200 with the ACAL Response that ACAL Core specifies (`syntax-error` for what rule 4 sets aside), or the SAML response for the SAML option. |
-| Test assertions | Folded into the body; three source contradictions resolved in favour of the body. |
+| Invalid requests | 415 for a missing `Content-Type`, or an unaccepted media type, `version` or `Content-Encoding`; 400 for ACAL content that does not parse, is not a `Request`, fails its schema with assertions, identity constraints and `uniqueItems` set aside, or carries a JACAL or YACAL `$schema` member that contradicts the `version` parameter or names a version that the server does not implement, unless it is a minor version higher than the highest minor version of that major version that the server implements and the server accepts the content, or for a SAML query that fails the SAML 400 test; 401 and 403 before these, and 406 when no acceptable representation can be returned and the server will not choose one; otherwise 200 with the ACAL Response that ACAL Core specifies (`syntax-error` for what rule 4 sets aside), or the SAML response for the SAML option. |
+| Test assertions | Folded into the body. `home:pdp` follows the source body; `home:status` is not carried; `pdp:xacml:invalid` is replaced by the 400/200 split of [REST-ACAL] §5.4.2. |
 | References | HTTP RFCs 9110/9111/9112, RFC 8288, RFC 7616/7617, RFC 9264, RFC 9325. |

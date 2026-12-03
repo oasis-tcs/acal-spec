@@ -668,7 +668,7 @@ The XPath specification leaves a number of aspects of behavior implementation-de
 
     : ACAL leaves this implementation defined.
 
-[XPath 2.0 Data Model - Appendix F](https://www.w3.org/TR/2007/REC-xpath-datamodel-20070123/#implementation-defined) defines the following items:
+[XPath 2.0 Data Model - Appendix F](https://www.w3.org/TR/2010/REC-xpath-datamodel-20101214/#implementation-defined) defines the following items:
 
 1. Support for additional user-defined or implementation-defined types is implementation-defined.
 
@@ -678,7 +678,7 @@ The XPath specification leaves a number of aspects of behavior implementation-de
 
     : An XPath error in the evaluation of an attribute selector causes the result to be `Indeterminate`. The status code SHALL be `urn:oasis:names:tc:acal:1.0:status:processing-error`. Implementations MAY provide additional details about the error in the response or by some other means.
 
-[XPath Functions](https://www.w3.org/TR/2007/REC-xpath-functions-20070123/#impl-def) defines the following items:
+[XPath Functions](https://www.w3.org/TR/2010/REC-xpath-functions-20101214/#impl-def) defines the following items:
 
 1. The destination of the trace output is implementation-defined.
 
@@ -1041,7 +1041,7 @@ Bray, T., Ed., "The JavaScript Object Notation (JSON) Data Interchange Format", 
 
 ###### [Hier]
 
-XACML v3.0 Hierarchical Resource Profile Version 1.0. 18 May 2014. Committee Specification 02. https://docs.oasis-open.org/xacml/3.0/hierarchical/v1.0/xacml-3.0-hierarchical-v1.0.html
+XACML v3.0 Hierarchical Resource Profile Version 1.0. 18 May 2014. Committee Specification 02. https://docs.oasis-open.org/xacml/3.0/hierarchical/v1.0/cs02/xacml-3.0-hierarchical-v1.0-cs02.html . Latest version: https://docs.oasis-open.org/xacml/3.0/hierarchical/v1.0/xacml-3.0-hierarchical-v1.0.html
 
 ###### [XACML]
 
@@ -1278,6 +1278,8 @@ The changes made since the previous version (Committee Specification Draft 01) a
 The remainder of this appendix describes how this profile differs from XACML 3.0.
 
 This ACAL Profile is a successor to the set of XPath-based features of [[XACML 3.0](#xacml)]. This profile differs from XACML 3.0's original XPath features in the following ways:
+
+- Namespace declarations of the constructed XML document ([Section 5.1.1](#511-xml-document-of-a-content-object)): XACML 3.0 Core Section 7.3.7 says that namespace declarations which are not "visibly utilized" "MAY not be present and MUST NOT be utilized by the XPath expression". Where an XML representation carries the document as the child element of `<Body>` (no `Encoding`), this profile requires the visibly utilized declarations from the `<Body>` element and its ancestor elements to be present and allows the others to be present; it does not carry forward the prohibition on utilizing them.
 
 - Like [[ACAL-Core-1.0](#acal-core-10)] core model, this profile's constructs can be represented in JSON, YAML or XML at the implementor's discretion.
 

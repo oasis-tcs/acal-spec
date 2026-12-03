@@ -2840,7 +2840,7 @@ Examples include:
 - cross-property agreement requirements, such as parent and child
   `DataType` consistency
 - identifier-scope constraints, such as uniqueness of variable
-  references within their effective scope
+  definitions within their effective scope
 - type-correctness constraints for expressions and function arguments
 
 YACAL processors MUST evaluate these constraints according to ACAL and
@@ -2976,7 +2976,7 @@ The following machine-readable artifacts accompany this specification:
 | `acal-core-yaml-v1.0-constraints.yaml` | M | Core constraint catalog |
 | `acal-core-yaml-v1.0-identifiers.yaml` | M | Core short identifier set represented in YAML |
 
-The constraint catalog is a machine-readable encoding of the constraints of [Section 5.12](#512-constraint-handling) and of ACAL. A processor MAY use it to check those constraints ([Section 5.12.4](#5124-enforcement-expectations) item 3).
+The constraint catalog is a machine-readable encoding of constraints of [Section 5.12](#512-constraint-handling) and of ACAL. A processor MAY use it to check those constraints ([Section 5.12.4](#5124-enforcement-expectations) item 3).
 
 The structural validation artifacts and short identifier sets for XPath Profile and JSONPath Profile support are artifacts of those Profiles' own Work Products, not of this Core specification.
 
@@ -3193,7 +3193,7 @@ The structural schema defines the core YACAL root forms, object shapes,
 property names, primitive patterns, wrapper-key structures, and
 extension hooks.
 
-The constraint catalog defines the higher-order YACAL and ACAL
+The constraint catalog defines higher-order YACAL and ACAL
 constraints that are not fully captured by the structural schema alone.
 
 The XPath and JSONPath Profiles' own structural validation artifacts and
