@@ -1,0 +1,46 @@
+# Commit message check: rejects AI attribution in new commit messages (TC ruling of 2026-11-28).
+# The prohibited terms are stored only as SHA-256 hashes, so this file names none. Each line is
+# lowercased and checked three ways: alphanumeric tokens, the same tokens with trailing digits
+# removed (so a run-together version number still matches), and dotted tokens such as a domain.
+name: Commit message check
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check new commit messages
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: python
+        run: |
+          import hashlib, os, re, subprocess, sys
+          WORDS = {'053ea4804ef1bb33d4a3d6fb024a614b6d257cebc2bc7cd915da9c9522f37ffc', '09cf980b5ff304ac11b7f6d2c5c263da2a867425798ef5cc5d2ebcf55c4fcd23', '3ea125d0bff386e6754b3782b300016fc79a9cf8f8669c0a5c3db64467ddb681', '57de4cf40144bdf7d00010f2f5557a7d642c2b9705309bfade167dd313e2ca93', '5d72436256ada53828b51895a94bb8489e9f1ac4fe937a8024ef1594e7045ff6', '60965168ce762e949600281ba6d01fee136e5b6e8257b1f216f9025ed324474c', '7d3194f79e645c42e4396dda38be04766810ec6a00d00aced3ffc2a0a1f1a9ef', 'add92b9cde2bdbf3daaf65a0db79e9b1a7fa428b71b4d6ce38c742eb6dca0c1c', 'c70eca6b0f88f44d81a41311647e50fda1ac454ec04ffd442b0eb4743a993131', 'c857d09db23e6822e3600bc06ad8d58f92ed62bc8efd81c753f77048662cb97d', 'c9ad8f2cc1294afa0ef22fc2c019ff7243cdd272b2147ddca3f34c5036b05768', 'e12ce8285efc67c6d93d3a122e2589ed95089bcbb775ba5634d94e2b8385db07'}
+          DOMAINS = {'07fa4e17aacc0146ff4b017aad46da59616eab9be966097f705e1b38c75f3110', 'bb438e1309fd5686c78f3282ad4de532d71227599a63f1cbd5494338e83e5f45', 'd318762d9a7b1ecbb23619b165e3fabed4a908c753c140dcbc029d9d12dc8917'}
+          h = lambda s: hashlib.sha256(s.encode()).hexdigest()
+          base, head = os.environ["BASE"], os.environ["HEAD"]
+          rng = [head, "-1"] if not base or set(base) == {"0"} else [f"{base}..{head}"]
+          out = subprocess.run(["git", "log", "--format=%H%x00%B%x01", *rng],
+                               check=True, capture_output=True, text=True).stdout
+          bad = []
+          for rec in filter(str.strip, out.split("\x01")):
+              sha, _, msg = rec.strip().partition("\x00")
+              for n, line in enumerate(msg.splitlines(), 1):
+                  low = line.lower()
+                  toks = set(re.findall(r"[a-z0-9]+", low))
+                  toks |= {re.sub(r"[0-9]+$", "", t) for t in toks}
+                  hit = any(h(t) in WORDS for t in toks)
+                  hit |= any(h(t) in DOMAINS for t in re.findall(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", low))
+                  if hit:
+                      bad.append(f"{sha[:7]} line {n}: {line}")
+          if bad:
+              print("Commit messages must not carry AI attribution (TC ruling of 2026-11-28):")
+              print("\n".join(bad))
+              sys.exit(1)
