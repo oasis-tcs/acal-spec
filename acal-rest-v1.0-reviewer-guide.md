@@ -38,8 +38,8 @@ The XACML profile names no media type of its own: it says requests and responses
 | Representation | Media type | Status |
 |---|---|---|
 | XACML 4.0 | `application/xacml+xml; version=4.0` | Registered (RFC 7061). Its `version` parameter covers "the range of published XACML versions". |
-| JACAL 1.0 | `application/jacal+json; version=1.0` | **New.** Registration template in [REST-ACAL] Annex D.1. |
-| YACAL 1.0 | `application/yacal+yaml; version=1.0` | **New.** Registration template in [REST-ACAL] Annex D.2. |
+| JACAL 1.0 | `application/acal+json; version=1.0` | **New.** Registration template in [REST-ACAL] Annex D.1. |
+| YACAL 1.0 | `application/acal+yaml; version=1.0` | **New.** Registration template in [REST-ACAL] Annex D.2. |
 
 **Why not reuse an existing type?** The only JSON type in the IANA registry for XACML is `application/vnd.xacml+json`, a vendor-tree registration for the JSON Profile of XACML 3.0. That is a different format from JACAL, and its `version` parameter is the XACML version. (The JSON Profile of XACML itself specifies `application/xacml+json`, but no such type is in the IANA registry.) No YAML type for XACML or ACAL exists. RFC 9512 (2024) registered the `+yaml` structured syntax suffix, so a `+yaml` type can now be registered.
 
@@ -141,7 +141,7 @@ The source cites the 2014 HTTP RFCs (7230, 7231, 7234, 7235), which RFC 9110, 91
 | Area | Change |
 |---|---|
 | Object types and schemas | None. Requests and responses are unchanged ACAL Core objects. |
-| Media types | One per representation; a server supports at least one, none mandatory. `application/jacal+json` and `application/yacal+yaml` are new and need IANA registration by OASIS. |
+| Media types | One per representation; a server supports at least one, none mandatory. `application/acal+json` and `application/acal+yaml` are new and need IANA registration by OASIS. |
 | Link relation types | New `https://docs.oasis-open.org/acal/ns/relation/*`, unversioned on purpose. The XACML ones stay usable. They need an OASIS namespace document. |
 | Terminology | *Entry point* becomes *Home Resource*. |
 | SAML | The `XACMLAuthzDecisionQuery` option and the non-repudiation pointer are carried forward, by reference to the XACML SAML Profile Version 2.0 CS02 (XACML 3.0 content). |
