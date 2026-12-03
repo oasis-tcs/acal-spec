@@ -56,7 +56,7 @@ $defs:
       - XPathVersion
     properties:
       XPathVersion:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
     additionalProperties: false
 
   XPathPolicyDefaultsTypeTree:
@@ -79,11 +79,11 @@ $defs:
 
   XPathAttributeSelectorType:
     allOf:
-      - $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/AttributeSelectorType"
+      - $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/AttributeSelectorType"
       - type: object
         properties:
           ContextSelectorId:
-            $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+            $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
           Namespaces:
             $ref: "#/$defs/NamespaceDeclarationsType"
         $comment: >
@@ -96,11 +96,11 @@ $defs:
 
   XPathEntityAttributeSelectorType:
     allOf:
-      - $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/EntityAttributeSelectorType"
+      - $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/EntityAttributeSelectorType"
       - type: object
         properties:
           ContextSelectorId:
-            $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+            $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
           Namespaces:
             $ref: "#/$defs/NamespaceDeclarationsType"
         $comment: >
@@ -116,13 +116,13 @@ $defs:
       - XPath
     properties:
       XPathVersion:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
       Namespaces:
         $ref: "#/$defs/NamespaceDeclarationsType"
       XPathCategory:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
       XPath:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/AttributeSelectorPathType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/AttributeSelectorPathType"
     unevaluatedProperties: false
     $comment: >
       XPathVersion and Namespaces are both OPTIONAL. XPathVersion:
@@ -140,15 +140,15 @@ $defs:
       - XPath
     properties:
       DataType:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
       XPathVersion:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
       Namespaces:
         $ref: "#/$defs/NamespaceDeclarationsType"
       XPathCategory:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
       XPath:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/AttributeSelectorPathType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/AttributeSelectorPathType"
     additionalProperties: false
     $comment: >
       Composition-facing helper for the core StructuredValueType extension

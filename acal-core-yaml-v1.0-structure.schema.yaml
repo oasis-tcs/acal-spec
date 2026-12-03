@@ -1,5 +1,5 @@
 $schema: "https://json-schema.org/draft/2020-12/schema"
-$id: "acal-core-yaml-v1.0-structure.schema.yaml"
+$id: "urn:oasis:names:tc:yacal:1.0:core:schema"
 title: "YACAL v1.0 core structural schema"
 description: >
   Core structural schema for the YAML representation of ACAL Version 1.0.
@@ -36,6 +36,14 @@ $defs:
   NonNegativeIntegerType:
     type: integer
     minimum: 0
+
+  YACALSchemaIdentifierType:
+    description: >
+      Value of the optional $schema key of a YACAL document: a YACAL core
+      schema identifier, naming the YACAL version that the document conforms
+      to. The YACAL 1.0 schema accepts major version 1 with any minor version.
+    type: string
+    pattern: "^urn:oasis:names:tc:yacal:1\\.(0|[1-9][0-9]*):core:schema$"
 
   VersionType:
     type: string
@@ -1116,6 +1124,8 @@ $defs:
     required:
       - Policy
     properties:
+      $schema:
+        $ref: "#/$defs/YACALSchemaIdentifierType"
       Policy:
         $ref: "#/$defs/PolicyType"
     additionalProperties: false
@@ -1125,6 +1135,8 @@ $defs:
     required:
       - Bundle
     properties:
+      $schema:
+        $ref: "#/$defs/YACALSchemaIdentifierType"
       Bundle:
         $ref: "#/$defs/BundleType"
     additionalProperties: false
@@ -1134,6 +1146,8 @@ $defs:
     required:
       - Request
     properties:
+      $schema:
+        $ref: "#/$defs/YACALSchemaIdentifierType"
       Request:
         $ref: "#/$defs/RequestType"
     additionalProperties: false
@@ -1143,6 +1157,8 @@ $defs:
     required:
       - Response
     properties:
+      $schema:
+        $ref: "#/$defs/YACALSchemaIdentifierType"
       Response:
         $ref: "#/$defs/ResponseType"
     additionalProperties: false
@@ -1152,6 +1168,8 @@ $defs:
     required:
       - ShortIdSet
     properties:
+      $schema:
+        $ref: "#/$defs/YACALSchemaIdentifierType"
       ShortIdSet:
         $ref: "#/$defs/ShortIdSetType"
     additionalProperties: false
@@ -1161,6 +1179,8 @@ $defs:
     required:
       - SharedVariableDefinition
     properties:
+      $schema:
+        $ref: "#/$defs/YACALSchemaIdentifierType"
       SharedVariableDefinition:
         $ref: "#/$defs/SharedVariableDefinitionType"
     additionalProperties: false

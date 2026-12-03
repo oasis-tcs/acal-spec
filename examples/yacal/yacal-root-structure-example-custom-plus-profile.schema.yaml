@@ -13,11 +13,11 @@ $defs:
       - Template
     properties:
       DataType:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
       TemplateLanguage:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/IdentifierType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/IdentifierType"
       Template:
-        $ref: "acal-core-yaml-v1.0-structure.schema.yaml#/$defs/StringType"
+        $ref: "urn:oasis:names:tc:yacal:1.0:core:schema#/$defs/StringType"
     additionalProperties: false
 
   EnabledStructuredValueTypeExtensions:
@@ -26,4 +26,4 @@ $defs:
       - $ref: "yacal-root-structure-example-custom-plus-profile.schema.yaml#/$defs/CustomTemplateStructuredValueTypeExtension"
       - $ref: "acal-xpath-yaml-v1.0-structure.schema.yaml#/$defs/XPathStructuredValueTypeExtension"
 
-$ref: "acal-core-yaml-v1.0-structure.schema.yaml"
+$ref: "urn:oasis:names:tc:yacal:1.0:core:schema"
