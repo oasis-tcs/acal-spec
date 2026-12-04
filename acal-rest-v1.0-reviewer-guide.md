@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This document is a companion guide for anyone reviewing the ACAL REST Profile (`acal-rest-v1.0.md`, cited here as [REST-ACAL]) who knows ACAL but has not necessarily followed the XACML REST Profile or the analysis that shaped this port.
+This document is a companion guide for anyone reviewing the ACAL REST Profile (`acal-rest-v1.0-csd02.md`, cited here as [REST-ACAL]) who knows ACAL but has not necessarily followed the XACML REST Profile or the analysis that shaped this port.
 
 It is intended to be useful to:
 

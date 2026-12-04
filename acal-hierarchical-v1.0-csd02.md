@@ -7,6 +7,7 @@ title: ACAL v1.0 Hierarchical Resource Profile Version 1.0
 subtitle: Committee Specification Draft 02
 version: "1.0"
 stage_revision: csd02 # [stage-abbrev][revisionNumber] as defined in https://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html
+date: "03 December 2026"
 lang: en
 keywords: ["access", "authorization", "ABAC", "policylanguage", "hierarchical", "resource", "standard"]
 # date metadata is set automatically to current date, unless specified on pandoc commandline: --metadata date="..."
@@ -935,7 +936,7 @@ The generation command uses the CSS stylesheet file `pandoc/styles/markdown-styl
 Run the following command line to generate the HTML from this markdown file (input file specified as last argument):
 
 ```console
-$ pandoc/mkdocs.sh --output /tmp acal-hierarchical-v%version%.md
+$ pandoc/mkdocs.sh --output /tmp acal-hierarchical-v%version%-%stage_revision%.md
 ```
 The `--output` option sets the output directory, and the output filename is the same as the input file (last argument) except `.md` extension is replaced with `.html`.
 
@@ -948,7 +949,7 @@ The publication date is automatically set to the current date by default (using 
 For PDF output, add the `--pdf` option as follows:
 
 ```console
-$ pandoc/mkdocs.sh --pdf --output /tmp acal-hierarchical-v%version%.md
+$ pandoc/mkdocs.sh --pdf --output /tmp acal-hierarchical-v%version%-%stage_revision%.md
 ```
 
 The HTML file is generated like the previous command and, in addition, a PDF file is generated with the same name as the input file except the `.md` extension is replaced with `.pdf` in this case.
@@ -958,7 +959,7 @@ Beware that **the result PDF - the embedded fonts in particular - may differ dep
 **For official TC publications**, add the `--official` argument to avoid this issue and produce a system-independent output:
 
 ```console
-$ pandoc/mkdocs.sh --pdf --official --output /tmp acal-hierarchical-v%version%.md
+$ pandoc/mkdocs.sh --pdf --official --output /tmp acal-hierarchical-v%version%-%stage_revision%.md
 ```
 
 In this case, the generation will use a public Linux container image (`ghcr.io/oasis-tcs/chrome-headless`) with a fixed installed set of fonts to generate the PDF.

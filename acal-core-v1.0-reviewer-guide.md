@@ -116,7 +116,7 @@ applied IEEE 754 evaluation "enhanced with double precision" to integer
 functions as well as double ones, without saying what an integer
 result too large to represent becomes. ACAL Core now defines `integer` as the unbounded value space
 of `xs:integer`
-([Annex C.2.6](acal-core-v1.0.md#c26-data-types-defined-by-reference-to-xml-schema))
+([Annex C.2.6](acal-core-v1.0-csd02.md#c26-data-types-defined-by-reference-to-xml-schema))
 and lets an implementation support only part of it:
 
 - An implementation should not impose a predetermined bound on the
@@ -164,7 +164,7 @@ and lets an implementation support only part of it:
   all. That would admit smaller (for example 32-bit) embedded PDPs, but
   there would then be no range that works on every conforming PDP.
 - **Portability is not the same as testability.** The new
-  [Section 10.1.9](acal-core-v1.0.md#1019-implementation-defined-integer-limits)
+  [Section 10.1.9](acal-core-v1.0-csd02.md#1019-implementation-defined-integer-limits)
   explains that an out-of-range *literal* shows up on the first test,
   whereas an out-of-range *request* value fails only for the requests
   that carry it. It also explains that moving policies between PDPs
@@ -282,7 +282,7 @@ representations.
 
 | File | Role | Status |
 |---|---|---|
-| `acal-core-xml-v4.0.md` | XML representation specification | Normative prose |
+| `acal-core-xml-v4.0-csd02.md` | XML representation specification | Normative prose |
 | `acal-core-xml-v4.0-schema.xsd` | Structural XML schema (XSD 1.1) | Normative |
 | `acal-core-xml-v4.0-schematron.sch` | Higher-order constraint schema (Schematron) | Normative |
 | `acal-core-xml-v4.0-identifiers.xml` | Reference short-identifier set in XML format | Informative |
@@ -294,7 +294,7 @@ representations.
 
 | File | Role | Status |
 |---|---|---|
-| `acal-core-json-v1.0.md` | JSON representation specification | Normative prose |
+| `acal-core-json-v1.0-csd02.md` | JSON representation specification | Normative prose |
 | `acal-core-json-v1.0-schema.json` | Core JSON Schema | Normative |
 | `acal-core-json-v1.0-identifiers.json` | Reference short-identifier set in JSON format | Informative |
 | `acal-xpath-json-v1.0-schema.json` | XPath Profile structural extension | Normative when XPath support is claimed |
@@ -305,7 +305,7 @@ representations.
 
 | File | Role | Status |
 |---|---|---|
-| `acal-core-yaml-v1.0.md` | YAML representation specification | Normative prose |
+| `acal-core-yaml-v1.0-csd02.md` | YAML representation specification | Normative prose |
 | `acal-core-yaml-v1.0-structure.schema.yaml` | Core structural schema (JSON Schema serialized in YAML) | Normative |
 | `acal-core-yaml-v1.0-constraints.yaml` | Higher-order constraint catalog | Normative |
 | `acal-core-yaml-v1.0-identifiers.yaml` | Core short-identifier set in YAML format | Normative |
@@ -1203,8 +1203,8 @@ Rule:
 The sections below address questions that arise specifically from
 YACAL's artifact set and design decisions. For structural and semantic
 questions, the authoritative reference is the YACAL specification
-(`acal-core-yaml-v1.0.md`) and the ACAL Core specification
-(`acal-core-v1.0.md`).
+(`acal-core-yaml-v1.0-csd02.md`) and the ACAL Core specification
+(`acal-core-v1.0-csd02.md`).
 
 ### Why the Structural Artifact Uses JSON Schema Semantics
 
@@ -1337,4 +1337,4 @@ by YACAL.
 All three representations should be evaluated against the ACAL Core
 specification for semantic authority. Normative conformance
 requirements for the abstract model are defined in ACAL Core
-(`acal-core-v1.0.md`), not in any representation-specific document.
+(`acal-core-v1.0-csd02.md`), not in any representation-specific document.

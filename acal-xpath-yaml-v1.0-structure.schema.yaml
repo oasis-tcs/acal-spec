@@ -26,7 +26,7 @@ $defs:
       $comment: >
         A namespace Prefix is an XML NCName [NAMESPACES], not an ACAL
         IdentifierType (no {ShortId} macro-substitution). The normative lexical
-        space is the full NCName production - see acal-xpath-v1.0.md Section 5.2
+        space is the full NCName production - see acal-xpath-v1.0-csd02.md Section 5.2
         - which includes non-ASCII name characters. This pattern is an
         ASCII-only approximation: a portable JSON Schema 'pattern' cannot
         express the full NCName character ranges. It is a validation floor, not
@@ -47,7 +47,7 @@ $defs:
       duplicate key; a consumer SHALL reject one. This cannot be expressed as a
       schema constraint, since a validator only sees the instance after
       parsing, by which point a duplicate key has already been resolved in an
-      implementation-defined way - see acal-xpath-v1.0.md Section 5.2 for the
+      implementation-defined way - see acal-xpath-v1.0-csd02.md Section 5.2 for the
       normative producer/consumer requirement.
 
   XPathDefaultsType:
@@ -91,7 +91,7 @@ $defs:
           the Path expression needs no supplied namespace-prefix bindings - all
           its names resolve without one, or it matches namespaces via wildcards /
           namespace-uri() / URIQualifiedNames. There is no Defaults-level
-          namespace table to fall back on - see acal-xpath-v1.0.md Section 5.3.3.
+          namespace table to fall back on - see acal-xpath-v1.0-csd02.md Section 5.3.3.
     unevaluatedProperties: false
 
   XPathEntityAttributeSelectorType:
@@ -106,7 +106,7 @@ $defs:
         $comment: >
           Namespaces is OPTIONAL: absent means the Path expression
           needs no namespace-prefix bindings. Same rule as
-          XPathAttributeSelectorType - see acal-xpath-v1.0.md Section 5.3.4.
+          XPathAttributeSelectorType - see acal-xpath-v1.0-csd02.md Section 5.3.4.
     unevaluatedProperties: false
 
   XPathExpressionValueType:
@@ -131,7 +131,7 @@ $defs:
       response, or with no applicable Defaults, MUST carry XPathVersion locally
       (not expressible here). Namespaces: absent means the XPath expression
       needs no namespace-prefix bindings; there is no Defaults-level namespace
-      table to fall back on. See acal-xpath-v1.0.md Section 5.3.5.
+      table to fall back on. See acal-xpath-v1.0-csd02.md Section 5.3.5.
 
   XPathStructuredValueTypeExtension:
     type: object
@@ -159,7 +159,7 @@ $defs:
       bindings, and there is no Defaults-level namespace table. XPathVersion is
       likewise optional and defaults from the applicable XPathRequestDefaults /
       XPathPolicyDefaults - but a value in a response, or with no applicable
-      Defaults, MUST carry XPathVersion locally (prose-only; acal-xpath-v1.0.md
+      Defaults, MUST carry XPathVersion locally (prose-only; acal-xpath-v1.0-csd02.md
       Section 5.3.5).
 
   XPathPolicyDefaultsTypeExtension:

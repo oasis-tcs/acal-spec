@@ -7,6 +7,7 @@ title: ACAL v1.0 JSONPath Profile Version 1.0
 subtitle: Committee Specification Draft 02
 version: "1.0"
 stage_revision: csd02 # [stage-abbrev][revisionNumber] as defined in https://docs.oasis-open.org/specGuidelines/ndr/namingDirectives.html
+date: "03 December 2026"
 lang: en
 keywords: ["access", "authorization", "ABAC", "policylanguage", "JSON", "JSONPath", "standard"]
 # date metadata is set automatically to current date, unless specified on pandoc commandline: --metadata date="..."
@@ -530,7 +531,7 @@ The generation command uses the CSS stylesheet file `pandoc/styles/markdown-styl
 Run the following command line to generate the HTML from this markdown file (input file specified as the first argument after the options, followed by the extra Pandoc arguments):
 
 ```console
-$ pandoc/mkdocs.sh --number-lines --output /tmp acal-jsonpath-v%version%.md --number-sections=true --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
+$ pandoc/mkdocs.sh --number-lines --output /tmp acal-jsonpath-v%version%-%stage_revision%.md --number-sections=true --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
 ```
 The `--output` option sets the output directory, and the output filename is the same as the input file except `.md` extension is replaced with `.html`.
 
@@ -541,7 +542,7 @@ The publication date is automatically set to the current date by default (using 
 For PDF output, add the `--pdf` option as follows:
 
 ```console
-$ pandoc/mkdocs.sh --number-lines --pdf --output /tmp acal-jsonpath-v%version%.md --number-sections=true --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
+$ pandoc/mkdocs.sh --number-lines --pdf --output /tmp acal-jsonpath-v%version%-%stage_revision%.md --number-sections=true --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
 ```
 
 The HTML file is generated like the previous command and, in addition, a PDF file is generated with the same name as the input file except the `.md` extension is replaced with `.pdf` in this case.
@@ -551,7 +552,7 @@ Beware that **the result PDF - the embedded fonts in particular - may differ dep
 **For official TC publications**, add the `--official` argument to avoid this issue and produce a system-independent output:
 
 ```console
-$ pandoc/mkdocs.sh --number-lines --pdf --official --output /tmp acal-jsonpath-v%version%.md --number-sections=true --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
+$ pandoc/mkdocs.sh --number-lines --pdf --official --output /tmp acal-jsonpath-v%version%-%stage_revision%.md --number-sections=true --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
 ```
 
 In this case, the generation will use a public Linux container image (`ghcr.io/oasis-tcs/chrome-headless`) with a fixed installed set of fonts to generate the PDF.

@@ -1274,7 +1274,7 @@
 					"$ref": "#/$defs/LocalIdentifierType"
 				},
 				"Attribute": {
-					"$comment": "Attribute values MUST be unique by the combination of AttributeId, DataType and Issuer (ACAL Section 7.46). Not enforced at the JSON Schema level. See acal-core-json-v1.0.md Section 5.2.4 ('Attribute uniqueness') for the full implementer directive, and acal-core-yaml-v1.0-constraints.yaml's resultentity-attribute-attributeid-unique rule for the equivalent YACAL-side statement.",
+					"$comment": "Attribute values MUST be unique by the combination of AttributeId, DataType and Issuer (ACAL Section 7.46). Not enforced at the JSON Schema level. See acal-core-json-v1.0-csd02.md Section 5.2.4 ('Attribute uniqueness') for the full implementer directive, and acal-core-yaml-v1.0-constraints.yaml's resultentity-attribute-attributeid-unique rule for the equivalent YACAL-side statement.",
 					"type": "array",
 					"minItems": 1,
 					"items": {
@@ -1352,7 +1352,7 @@
 					"$ref": "#/$defs/ContentType"
 				},
 				"RequestAttribute": {
-					"$comment": "RequestAttribute values MUST be unique by the combination of AttributeId, DataType and Issuer (ACAL Section 7.35). Not enforced at the JSON Schema level. See acal-core-json-v1.0.md Section 5.2.4 ('Attribute uniqueness') for the full implementer directive, and acal-core-yaml-v1.0-constraints.yaml's request-attribute-id-unique-within-entity rule for the equivalent YACAL-side statement.",
+					"$comment": "RequestAttribute values MUST be unique by the combination of AttributeId, DataType and Issuer (ACAL Section 7.35). Not enforced at the JSON Schema level. See acal-core-json-v1.0-csd02.md Section 5.2.4 ('Attribute uniqueness') for the full implementer directive, and acal-core-yaml-v1.0-constraints.yaml's request-attribute-id-unique-within-entity rule for the equivalent YACAL-side statement.",
 					"type": "array",
 					"minItems": 1,
 					"items": {
@@ -1592,7 +1592,7 @@
 					"$ref": "#/$defs/ContentType"
 				},
 				"Attribute": {
-					"$comment": "Attribute values MUST be unique by the combination of AttributeId, DataType and Issuer (ACAL Section 7.47). Applies to every use of EntityType, including PolicyIssuer. Not enforced at the JSON Schema level. See acal-core-json-v1.0.md Section 5.2.4 ('Attribute uniqueness') for the full implementer directive, and acal-core-yaml-v1.0-constraints.yaml's policyissuer-attribute-attributeid-unique rule for the equivalent YACAL-side statement.",
+					"$comment": "Attribute values MUST be unique by the combination of AttributeId, DataType and Issuer (ACAL Section 7.47). Applies to every use of EntityType, including PolicyIssuer. Not enforced at the JSON Schema level. See acal-core-json-v1.0-csd02.md Section 5.2.4 ('Attribute uniqueness') for the full implementer directive, and acal-core-yaml-v1.0-constraints.yaml's policyissuer-attribute-attributeid-unique rule for the equivalent YACAL-side statement.",
 					"type": "array",
 					"minItems": 1,
 					"items": {

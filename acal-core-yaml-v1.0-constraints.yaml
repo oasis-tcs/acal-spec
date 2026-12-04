@@ -8,7 +8,7 @@ Description: >
   schema. It is evaluated over parsed YACAL data after YAML parsing and
   structural validation.
 StructuralArtifact: "acal-core-yaml-v1.0-structure.schema.yaml"
-Specification: "acal-core-yaml-v1.0.md"
+Specification: "acal-core-yaml-v1.0-csd02.md"
 Status: "csd02"
 PathNotation:
   Name: "yacal-path-v1"

@@ -56,21 +56,21 @@ jobs:
       - name: Pandoc HTML generation (all specifications)
         run: |
           set -e
-          for doc in acal-core-v1.0 acal-core-xml-v4.0 acal-core-json-v1.0 acal-core-yaml-v1.0 acal-hierarchical-v1.0 acal-multiple-v1.0 acal-rbac-v1.0 acal-rest-v1.0; do
+          for doc in acal-core-v1.0-csd02 acal-core-xml-v4.0-csd02 acal-core-json-v1.0-csd02 acal-core-yaml-v1.0-csd02 acal-hierarchical-v1.0-csd02 acal-multiple-v1.0-csd02 acal-rbac-v1.0-csd02 acal-rest-v1.0-csd02; do
             pandoc/mkdocs.sh --output output "$doc.md"
             mv "output/$doc.html" "output/$doc-draft.html"
           done
-          pandoc/mkdocs.sh --number-lines --output output acal-xpath-v1.0.md
-          mv output/acal-xpath-v1.0.html output/acal-xpath-v1.0-draft.html
-          pandoc/mkdocs.sh --number-lines --output output acal-jsonpath-v1.0.md --number-sections --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
-          mv output/acal-jsonpath-v1.0.html output/acal-jsonpath-v1.0-draft.html
+          pandoc/mkdocs.sh --number-lines --output output acal-xpath-v1.0-csd02.md
+          mv output/acal-xpath-v1.0-csd02.html output/acal-xpath-v1.0-csd02-draft.html
+          pandoc/mkdocs.sh --number-lines --output output acal-jsonpath-v1.0-csd02.md --number-sections --filter pandoc-secnos --lua-filter=pandoc/abstract-section.lua --toc=true --variable toc-title="Table of Contents" --toc-depth=5
+          mv output/acal-jsonpath-v1.0-csd02.html output/acal-jsonpath-v1.0-csd02-draft.html
 
       - name: Setup Chrome
         uses: browser-actions/setup-chrome@v2
       - name: Pandoc PDF generation (all specifications)
         run: |
           set -e
-          for doc in acal-core-v1.0 acal-core-xml-v4.0 acal-core-json-v1.0 acal-core-yaml-v1.0 acal-xpath-v1.0 acal-jsonpath-v1.0 acal-hierarchical-v1.0 acal-multiple-v1.0 acal-rbac-v1.0 acal-rest-v1.0; do
+          for doc in acal-core-v1.0-csd02 acal-core-xml-v4.0-csd02 acal-core-json-v1.0-csd02 acal-core-yaml-v1.0-csd02 acal-xpath-v1.0-csd02 acal-jsonpath-v1.0-csd02 acal-hierarchical-v1.0-csd02 acal-multiple-v1.0-csd02 acal-rbac-v1.0-csd02 acal-rest-v1.0-csd02; do
             chrome --headless=new --no-sandbox --no-pdf-header-footer --print-to-pdf="output/$doc-draft.pdf" "output/$doc-draft.html"
           done
       - name: Upload artifact
@@ -84,6 +84,6 @@ jobs:
       - name: summary
         run: |
           echo "### Check the results:" >> $GITHUB_STEP_SUMMARY
-          for doc in acal-core-v1.0 acal-core-xml-v4.0 acal-core-json-v1.0 acal-core-yaml-v1.0 acal-xpath-v1.0 acal-jsonpath-v1.0 acal-hierarchical-v1.0 acal-multiple-v1.0 acal-rbac-v1.0 acal-rest-v1.0; do
+          for doc in acal-core-v1.0-csd02 acal-core-xml-v4.0-csd02 acal-core-json-v1.0-csd02 acal-core-yaml-v1.0-csd02 acal-xpath-v1.0-csd02 acal-jsonpath-v1.0-csd02 acal-hierarchical-v1.0-csd02 acal-multiple-v1.0-csd02 acal-rbac-v1.0-csd02 acal-rest-v1.0-csd02; do
             echo "- $doc: https://oasis-tcs.github.io/acal-spec/$doc-draft.html | https://oasis-tcs.github.io/acal-spec/$doc-draft.pdf" >> $GITHUB_STEP_SUMMARY
           done

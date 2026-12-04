@@ -15,7 +15,7 @@ It is intended to be useful to:
 
 This guide is explanatory and informative. It does not replace any normative
 specification. All normative conformance requirements are defined in ACAL Core
-(`acal-core-v1.0.md`), the respective representation specifications and the profile specifications.
+(`acal-core-v1.0-csd02.md`), the respective representation specifications and the profile specifications.
 
 ---
 
@@ -187,7 +187,7 @@ easier to read as plain text.
 
 | File | Role | Status |
 |---|---|---|
-| `acal-core-xml-v4.0.md` | XML representation specification | Normative prose |
+| `acal-core-xml-v4.0-csd02.md` | XML representation specification | Normative prose |
 | `acal-core-xml-v4.0-schema.xsd` | Structural XML schema (XSD 1.1) | Normative |
 | `acal-core-xml-v4.0-schematron.sch` | Higher-order constraint schema (Schematron), used with the XSD 1.0 version | Optional |
 | `acal-core-xml-v4.0-identifiers.xml` | Core short-identifier set in XML format | Normative |
@@ -199,7 +199,7 @@ easier to read as plain text.
 
 | File | Role | Status |
 |---|---|---|
-| `acal-core-json-v1.0.md` | JSON representation specification | Normative prose |
+| `acal-core-json-v1.0-csd02.md` | JSON representation specification | Normative prose |
 | `acal-core-json-v1.0-schema.json` | Core JSON Schema | Normative |
 | `acal-core-json-v1.0-identifiers.json` | Core short-identifier set in JSON format | Normative |
 | `acal-xpath-json-v1.0-schema.json` | XPath Profile structural extension | Normative when XPath support is claimed |
@@ -210,7 +210,7 @@ easier to read as plain text.
 
 | File | Role | Status |
 |---|---|---|
-| `acal-core-yaml-v1.0.md` | YAML representation specification | Normative prose |
+| `acal-core-yaml-v1.0-csd02.md` | YAML representation specification | Normative prose |
 | `acal-core-yaml-v1.0-structure.schema.yaml` | Core structural schema (JSON Schema serialized in YAML) | Normative |
 | `acal-core-yaml-v1.0-constraints.yaml` | Higher-order constraint catalog | Normative |
 | `acal-core-yaml-v1.0-identifiers.yaml` | Core short-identifier set in YAML format | Normative |
@@ -1083,7 +1083,7 @@ Rule:
   `AttributeAssignment` per bag value, all sharing the same pair.
 - Even so, where a notice argument is logically a single value assembled from several parts,
   prefer building it into one assignment with `string-concatenate` rather than emitting
-  several assignments that the PEP must reassemble. Attribute assignments keep their order, but the values within a bag have none, so the single-value form is unambiguous. See the Rule 3 example in [ACAL Core Section 6.2.4.3](acal-core-v1.0.md#6243-rule-3).
+  several assignments that the PEP must reassemble. Attribute assignments keep their order, but the values within a bag have none, so the single-value form is unambiguous. See the Rule 3 example in [ACAL Core Section 6.2.4.3](acal-core-v1.0-csd02.md#6243-rule-3).
 - `NoticeExpression` Ids are likewise **not** required to be unique within a `Policy` or `Rule`.
   The `Id` identifies what the notice *means* to the PEP — what it must do, or is being
   informed of — exactly as `ObligationId` did in XACML 3.0. It is a *concept* identifier,
@@ -2335,7 +2335,7 @@ changes and additionally translate the serialization format.
 ## Conformance
 
 Conformance in ACAL is layered. A conformant implementation MUST satisfy the normative
-requirements in ACAL Core (`acal-core-v1.0.md`) for the abstract model and processing
+requirements in ACAL Core (`acal-core-v1.0-csd02.md`) for the abstract model and processing
 behavior, and additionally satisfy the normative requirements of each claimed
 representation specification.
 
@@ -2374,4 +2374,4 @@ workflows are well served by YACAL.
 
 All three representations are governed by the ACAL Core specification for semantic
 authority. Normative conformance requirements for the abstract model are defined in
-ACAL Core (`acal-core-v1.0.md`), not in any representation-specific document.
+ACAL Core (`acal-core-v1.0-csd02.md`), not in any representation-specific document.
